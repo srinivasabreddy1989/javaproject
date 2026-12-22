@@ -3,7 +3,7 @@ pipeline{
     stages{
         stage('checkout') {
             steps {
-                git branch: 'main'
+                git branch: 'main',
                     url: 'https://github.com/srinivasabreddy1989/javaproject.git'
             }
         }
@@ -18,13 +18,13 @@ pipeline{
             }
         }
         stage('Deploy') {
-            step {
+            steps {
                 echo 'Deploying to prod'
             }
         }
 
     }
-    Post {
+    post {
         success {
             echo 'Pipeline executed succesfully'
         }
